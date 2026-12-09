@@ -62,10 +62,10 @@ SKELETON/
 │   ├── en.json              one file per listed language; default language is required (en here)
 │   └── hu.json              recommended for every other listed language (hu here); a missing file falls back to the default language with a warning
 ├── content/
-│   ├── en/                  formatted text fragments (*.html), empty here (example: en)
-│   └── hu/                  the same fragments for other languages, empty here (example: hu)
-├── examples/                code example files, empty here
-├── public/                  icons, logo, own script and style, published files, empty here
+│   ├── en/                  formatted text fragments (*.html) for the default language (example: en)
+│   └── hu/                  the same fragments for other languages (example: hu)
+├── examples/                code example files
+├── public/                  icons, logo, own script and style, published files
 └── resources/               never read by the portal: logo tools
     ├── rovas_mono_chars.html
     └── logo/
@@ -74,7 +74,7 @@ SKELETON/
         └── logo_maker.sh
 ```
 
-Folders that are empty in this skeleton contain a hidden `.gitkeep` file only, so that git keeps them. You may delete it as soon as the folder has real files.
+Hidden `.gitkeep` files in `content/`, `examples/` and `public/` keep empty directories in git when needed; you may delete them when you replace the sample files with your own.
 
 In your repository the result looks like this:
 
@@ -566,7 +566,7 @@ ihFoo({ title: 'Hello' });
 
 ## 10. `public/`: icons, logo, scripts, styles, published files
 
-`public/` is where everything goes that must be served as a **file**. It holds only a hidden `.gitkeep` in this skeleton. Only the icons below and the files you list under `runtime` in `page.json` are published; anything else in `public/` is ignored with a warning, so nothing leaks by accident. Hidden files (names that start with a dot, such as `.gitkeep`) are the exception: they are ignored without a warning, unless you list them under `runtime.publish`. Your files are served at `/<slug>/<path>`; for example `public/data/sample.json` is served at `/ih-foo/data/sample.json`.
+`public/` is where everything goes that must be served as a **file**. In this skeleton it holds sample runtime files (`demo.js`, `demo.css`, `demo-data.json`). Only the icons below and the files you list under `runtime` in `page.json` are published; anything else in `public/` is ignored with a warning, so nothing leaks by accident. Hidden files (names that start with a dot, such as `.gitkeep`) are the exception: they are ignored without a warning, unless you list them under `runtime.publish`. Your files are served at `/<slug>/<path>`; for example `public/data/sample.json` is served at `/ih-foo/data/sample.json`.
 
 ### Icons (cheatsheet)
 

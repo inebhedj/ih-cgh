@@ -3,7 +3,7 @@
   "content": {
     "main": [
       { "type": "h2", "key": "overviewSection" },
-      { "type": "text", "key": "overview" },
+      { "type": "text", "file": "overview" },
       {
         "type": "section-box",
         "key": "featuresSection",
@@ -11,10 +11,10 @@
           {
             "type": "list",
             "items": [
-              { "key": "featCommitMsg" },
-              { "key": "featPreCommit" },
-              { "key": "featPostMerge" },
-              { "key": "featMultiple" }
+              { "file": "feat-commit-msg" },
+              { "file": "feat-pre-commit" },
+              { "file": "feat-post-merge" },
+              { "file": "feat-multiple" }
             ]
           }
         ]
@@ -34,7 +34,7 @@
             "collapsible": false
           },
           { "type": "h4", "key": "installTeamTitle" },
-          { "type": "text", "key": "installTeamText" },
+          { "type": "text", "file": "install-team-text" },
           {
             "type": "code",
             "value": "git config core.hooksPath .githooks",
@@ -47,7 +47,7 @@
       {
         "type": "section-box",
         "key": "installNpmSection",
-        "intro": { "type": "text", "key": "installNpmIntro" },
+        "intro": { "type": "text", "file": "install-npm-intro" },
         "blocks": [
           { "type": "h4", "key": "installNpmTitle" },
           {
@@ -64,7 +64,7 @@
             "numbered": false,
             "collapsible": false
           },
-          { "type": "text", "key": "installNpmNote" }
+          { "type": "text", "file": "install-npm-note" }
         ]
       },
       {
@@ -72,14 +72,14 @@
         "key": "installOptionsSection",
         "blocks": [
           { "type": "h4", "key": "installOptionsTitle" },
-          { "type": "text", "key": "installOptionsIntro" },
+          { "type": "text", "file": "install-options-intro" },
           {
             "type": "pairs",
             "items": [
               { "term": { "value": "--dry-run" }, "description": { "key": "optDryRun" } },
               { "term": { "value": "--uninstall" }, "description": { "key": "optUninstall" } },
-              { "term": { "value": "--dir NAME" }, "description": { "key": "optDir" } },
-              { "term": { "value": "--force" }, "description": { "key": "optForce" } }
+              { "term": { "value": "--dir NAME" }, "description": { "file": "opt-dir" } },
+              { "term": { "value": "--force" }, "description": { "file": "opt-force" } }
             ]
           }
         ]
@@ -88,7 +88,7 @@
       {
         "type": "section-box",
         "key": "configTableSection",
-        "intro": { "type": "text", "key": "configIntro" },
+        "intro": { "type": "text", "file": "config-intro" },
         "blocks": [
           { "type": "h4", "key": "configTitle" },
           {
@@ -103,7 +103,7 @@
               [
                 { "th": true, "content": [{ "type": "code", "value": "ticket_regex" }] },
                 { "content": [{ "type": "code", "value": "[A-Z][A-Z0-9]+-[0-9]+" }] },
-                { "content": [{ "type": "text", "key": "cfgTicketRegex" }] }
+                { "content": [{ "type": "text", "file": "cfg-ticket-regex" }] }
               ],
               [
                 { "th": true, "content": [{ "type": "code", "value": "no_ticket" }] },
@@ -118,22 +118,22 @@
               [
                 { "th": true, "content": [{ "type": "code", "value": "protected_branches" }] },
                 { "content": [{ "type": "code", "value": "master main" }] },
-                { "content": [{ "type": "text", "key": "cfgProtectedBranches" }] }
+                { "content": [{ "type": "text", "file": "cfg-protected-branches" }] }
               ],
               [
                 { "th": true, "content": [{ "type": "code", "value": "version_branches" }] },
                 { "content": [{ "type": "code", "value": "master main" }] },
-                { "content": [{ "type": "text", "key": "cfgVersionBranches" }] }
+                { "content": [{ "type": "text", "file": "cfg-version-branches" }] }
               ],
               [
                 { "th": true, "content": [{ "type": "code", "value": "version_push" }] },
                 { "content": [{ "type": "code", "value": "yes" }] },
-                { "content": [{ "type": "text", "key": "cfgVersionPush" }] }
+                { "content": [{ "type": "text", "file": "cfg-version-push" }] }
               ]
             ]
           },
           { "type": "h4", "key": "configCustomTitle" },
-          { "type": "text", "key": "configCustomText" },
+          { "type": "text", "file": "config-custom-text" },
           {
             "type": "code",
             "value": "git config cgh.ticket-regex '[A-Z]+_[0-9]+'   # PROJ_12-fix-it  ->  PROJ_12: Fix it\ngit config cgh.ticket-regex '#[0-9]+'         # #123-fix-it    ->  #123: Fix it",
@@ -152,10 +152,10 @@
           {
             "type": "pairs",
             "items": [
-              { "term": { "value": "commit-msg/00-ticket-prefix" }, "description": { "key": "hookTicketPrefix" } },
-              { "term": { "value": "pre-commit/00-branch-name" }, "description": { "key": "hookBranchName" } },
-              { "term": { "value": "pre-commit/10-protected-branch" }, "description": { "key": "hookProtectedBranch" } },
-              { "term": { "value": "post-merge/00-version-bump" }, "description": { "key": "hookVersionBump" } }
+              { "term": { "value": "commit-msg/00-ticket-prefix" }, "description": { "file": "hook-ticket-prefix" } },
+              { "term": { "value": "pre-commit/00-branch-name" }, "description": { "file": "hook-branch-name" } },
+              { "term": { "value": "pre-commit/10-protected-branch" }, "description": { "file": "hook-protected-branch" } },
+              { "term": { "value": "post-merge/00-version-bump" }, "description": { "file": "hook-version-bump" } }
             ]
           }
         ]
@@ -180,7 +180,7 @@
         "key": "versionSection",
         "blocks": [
           { "type": "h4", "key": "versionTitle" },
-          { "type": "text", "key": "versionText" },
+          { "type": "text", "file": "version-text" },
           {
             "type": "code",
             "value": "git switch -c ABC-5-new-login-version-minor\ngit commit -m \"...\"\ngit switch master\ngit merge -",
@@ -200,9 +200,9 @@
           {
             "type": "pairs",
             "items": [
-              { "term": { "value": "git commit --no-verify" }, "description": { "key": "skipNoVerify" } },
-              { "term": { "value": "CGH_SKIP=1 git ..." }, "description": { "key": "skipCghSkip" } },
-              { "term": { "value": "CGH_DEBUG=1 git ..." }, "description": { "key": "skipCghDebug" } }
+              { "term": { "value": "git commit --no-verify" }, "description": { "file": "skip-no-verify" } },
+              { "term": { "value": "CGH_SKIP=1 git ..." }, "description": { "file": "skip-cgh-skip" } },
+              { "term": { "value": "CGH_DEBUG=1 git ..." }, "description": { "file": "skip-cgh-debug" } }
             ]
           }
         ]
@@ -212,7 +212,7 @@
         "key": "ownHooksSection",
         "blocks": [
           { "type": "h4", "key": "ownHooksTitle" },
-          { "type": "text", "key": "ownHooksText" },
+          { "type": "text", "file": "own-hooks-text" },
           {
             "type": "code",
             "value": ".githooks/hooks.d/pre-push/50-tests",
@@ -220,7 +220,7 @@
             "numbered": false,
             "collapsible": false
           },
-          { "type": "text", "key": "ownHooksNote" }
+          { "type": "text", "file": "own-hooks-note" }
         ]
       },
       {
@@ -228,7 +228,7 @@
         "key": "serverSection",
         "blocks": [
           { "type": "h4", "key": "serverTitle" },
-          { "type": "text", "key": "serverText" },
+          { "type": "text", "file": "server-text" },
           {
             "type": "code",
             "value": "sh .githooks/cgh-check --base origin/main --branch \"$BRANCH\"",
@@ -246,7 +246,7 @@
         "key": "notesSection",
         "blocks": [
           { "type": "h4", "key": "notesTitle" },
-          { "type": "text", "key": "notesRequirements" },
+          { "type": "text", "file": "notes-requirements" },
           { "type": "text", "key": "notesTests" },
           {
             "type": "code",
