@@ -119,7 +119,7 @@ All JSON files are plain JSON: double quotes, no comments, no trailing commas. U
 
 ## 4. Your repository root: `package.json`
 
-The portal reads the `package.json` in the root of your repository (next to `ih-doc/`). It does not have to be a real npm package, but the file must exist. If your repository is not published to npm, set `"private": true` (see the table below).
+The portal reads the `package.json` in the root of your repository (next to `ih-doc/`), or the file that `packageJsonPath` in `meta.json` names (section 5). It does not have to be a real npm package, but the file must exist. If your repository is not published to npm, set `"private": true` (see the table below).
 
 ### Cheatsheet
 
@@ -176,6 +176,7 @@ All texts in `meta.json` are shown as **plain text**: HTML written there is disp
 | `maskIconColor`      | color           | no       | the portal's brand color                               | The color of the Safari pinned-tab icon.                                                                                                                        | `"#00b0ff"`                                      |
 | `themeColor`         | color           | no       | `"#263238"`                                            | The theme color of the browser.                                                                                                                                 | `"#263238"`                                      |
 | `logoSvg`            | text            | no       | `public/safari-pinned-tab.svg`, then the portal's logo | An inline SVG logo for multi-color or special logos. Must pass the SVG rules of section 14.                                                                     | `"<svg viewBox=\"0 0 24 24\">…</svg>"`          |
+| `packageJsonPath`    | text            | no       | `"package.json"` (the root of your repository)          | Where your `package.json` is, relative to the repository root, if it is not in the root (for example `"lib/package.json"`). It must end with `package.json` and must not be absolute or contain `..`, `\\` or a drive such as `C:`. If the file is not there, the root file is used and the build prints a warning; if that is missing too, the build stops. |
 | `hasWiki`            | true / false    | no       | `true` if `wikiUrl` is set, else `false`               | `true` shows a wiki link at `<repository>/wiki`.                                                                                                                | `true`                                           |
 | `wikiUrl`            | link            | no       | -                                                      | A wiki link at another address (used instead of the `hasWiki` address).                                                                                         | `"https://github.com/your-org/ih-foo/wiki"`      |
 | `privacy`            | object          | no       | -                                                      | Product-specific privacy notes shown in the footer next to the portal's own. Keys: `short`, `paragraphs`, `3rd`.                                                | see below                                        |
@@ -504,7 +505,7 @@ If two keys of `attributes` would become the same name with **different** values
 
 #### `"tabs"`: a chooser and the content of the chosen option
 
-One box: its header is the chooser and below it stands the content of the option that is chosen. The options are in groups, like the groups of a `<select>`. The header shows the group as its subtitle and the option as its title; its switch, a bracketed link `[ ▾ ]` at the right end, opens a dialog (a window over the page, like the catalog window) with a search field and the list of all options under their group titles. Only an option can be chosen, never a group. The list scrolls inside the dialog, so it never pushes the page down, however many options there are. The block stands in the `blocks` of a section box (in `main` or in `aside`), not at the top level, not in a table cell and not in another `tabs`.
+One box: its header is the chooser and below it stands the content of the option that is chosen. The options are in groups, like the groups of a `<select>`. The header shows the group as its subtitle and the option as its title; its switch, a bracketed link `[ ▾ ]` at the right end, opens a dialog (a click anywhere on the header does the same; the switch is the element for the keyboard and for screen readers) (a window over the page, like the catalog window) with a search field and the list of all options under their group titles. Only an option can be chosen, never a group. The list scrolls inside the dialog, so it never pushes the page down, however many options there are. The block stands in the `blocks` of a section box (in `main` or in `aside`), not at the top level, not in a table cell and not in another `tabs`.
 
 | Key                      | Where         | Required         | Meaning                                                                                          |
 | ------------------------ | ------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
@@ -591,6 +592,7 @@ A **fragment** is a small HTML file for text that needs formatting (bold words, 
 - You use it in `page.json` with `{ "type": "text", "file": "overview-details" }` (or as a list item, a pair term or a pair description: `{ "file": "note" }`). The `file` value is the **base name**: no folder, no `.html` ending.
 - Write one file **per supported language** with the same name (`content/en/overview-details.html`, and `content/hu/overview-details.html`). A missing file for a supported language stops the build.
 - You do not write `lang` attributes; the build rejects them inside fragments, because the portal uses `lang` to show only the language of the page.
+- The portal styles the paragraphs and the lists (also nested ones) of a fragment like its own paragraphs and `list` blocks: the same size, line height and spacing. You do not write styles.
 
 ### Cheatsheet: allowed tags
 
@@ -1291,7 +1293,7 @@ What you get: the pages of your product in every language the portal shows (`/<s
 **Rules:**
 
 - The pages use addresses from the root of a site (`/<slug>/en/`, `/assets/…`). Open them through `--serve` or from the root of a domain. They do not work under a path such as `https://example.org/my-repo/`, and the folder is **not a site to publish**: the portal publishes your product when the maintainer releases and deploys it.
-- Do not edit the files of `tools/demo/`. They are generated from the portal and replaced by the maintainer's copy when the skeleton changes.
+- Do not edit the files of `tools/demo/`. They are generated from the portal and replaced by the maintainer's copy when the skeleton changes. The folder is about 12 MB: the whole server is one plain text file, which git stores as changes (a compressed file would be a new copy at every update). When you copy a new `tools/demo/`, delete your `ih-doc/tools/demo/` folder first: a file that the maintainer removed would stay in your copy otherwise.
 - A language that neither the portal nor a registered product lists may lack style rules in the output.
 - Keep `demo-doc/` (your `--out` folder) out of git (for example in `.gitignore`) and out of your npm package (section 10, `"files"`).
 
